@@ -1,1 +1,30 @@
+cat << 'EOF' > responsive.css
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
 
+table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+td {
+    width: 50%;
+    border: 1px solid black;
+    padding: 10px;
+    word-wrap: break-word;
+}
+
+.box1 {
+    background-color: #b5c689;
+}
+
+.box2 {
+    background-color: #f4b69c;
+}
+EOF
