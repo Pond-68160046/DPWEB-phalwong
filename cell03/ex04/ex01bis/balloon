@@ -1,1 +1,58 @@
+cd ~/discovery_piscine/cell03/ex04/ex01bis
+cp ../../ex01/balloon.css .
 
+cat << 'EOF' > balloon.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explode this balloon (jQuery)</title>
+    <link rel="stylesheet" href="balloon.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div id="balloon"></div>
+
+    <script src="balloon.js"></script>
+</body>
+</html>
+EOF
+
+cat << 'EOF' > balloon.js
+$(document).ready(function () {
+    const $balloon = $("#balloon");
+    const colors = ["red", "green", "blue"];
+    let size = 200;
+    let colorIndex = 0;
+
+    function updateBalloon() {
+        $balloon.css({
+            width: size + "px",
+            height: size + "px",
+            backgroundColor: colors[colorIndex]
+        });
+    }
+
+    $balloon.on("click", function () {
+        size += 10;
+        colorIndex = (colorIndex + 1) % colors.length;
+
+        if (size > 420) {
+            size = 200;
+        }
+        updateBalloon();
+    });
+
+    $balloon.on("mouseleave", function () {
+        if (size > 200) {
+            size -= 5;
+            if (size < 200) {
+                size = 200;
+            }
+        }
+        colorIndex = (colorIndex - 1 + colors.length) % colors.length;
+        updateBalloon();
+    });
+});
+EOF

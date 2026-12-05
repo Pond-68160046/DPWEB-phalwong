@@ -1,1 +1,83 @@
+cd ~/discovery_piscine/cell03/ex04/ex02bis
+cp ../../ex02/calc.css .
 
+cat << 'EOF' > calc.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It's over 9000 (jQuery)</title>
+    <link rel="stylesheet" href="calc.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <form id="calcForm">
+        <input type="text" id="leftMember" placeholder="Left member">
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="%">%</option>
+        </select>
+        <input type="text" id="rightMember" placeholder="Right member">
+        <input type="submit" value="Try me!">
+    </form>
+
+    <script src="calc.js"></script>
+</body>
+</html>
+EOF
+
+cat << 'EOF' > calc.js
+$(document).ready(function () {
+    setInterval(function () {
+        alert("Please, use me...");
+    }, 30000);
+
+    $("#calcForm").on("submit", function (event) {
+        event.preventDefault();
+
+        const leftVal = $.trim($("#leftMember").val());
+        const rightVal = $.trim($("#rightMember").val());
+        const operator = $("#operator").val();
+
+        if (!/^\d+$/.test(leftVal) || !/^\d+$/.test(rightVal)) {
+            alert("Error : (");
+            return;
+        }
+
+        const left = parseInt(leftVal, 10);
+        const right = parseInt(rightVal, 10);
+
+        if ((operator === "/" || operator === "%") && right === 0) {
+            alert("It's over 9000!");
+            console.log("It's over 9000!");
+            return;
+        }
+
+        let result;
+        switch (operator) {
+            case "+":
+                result = left + right;
+                break;
+            case "-":
+                result = left - right;
+                break;
+            case "*":
+                result = left * right;
+                break;
+            case "/":
+                result = left / right;
+                break;
+            case "%":
+                result = left % right;
+                break;
+        }
+
+        alert(result);
+        console.log(result);
+    });
+});
+EOF
