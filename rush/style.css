@@ -1,1 +1,21 @@
+cat << 'EOF' > style.css
+html {
+    scroll-behavior: smooth;
+}
 
+body {
+    padding-top: 56px;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(13, 110, 253, 0.82), rgba(13, 110, 253, 0.82)),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    height: 100vh;
+    color: white;
+}
+
+section {
+    padding: 80px 0;
+    scroll-margin-top: 56px;
+}
+EOF
